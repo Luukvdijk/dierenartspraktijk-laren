@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+/* Type scale: 16px x 1.25 (16, 20, 25, 31, 39, 49, 61). Spacing on an 8px grid.
+   Colours from the rabbit logo: indigo #333399 and mint #66CC99. */
+@theme {
+  --color-ink: #15173a;
+  --color-ink-soft: #4f526e;
+  --color-indigo: #333399;
+  --color-indigo-dark: #262680;
+  --color-night: #1a1a52;
+  --color-mint: #66cc99;
+  --color-mint-soft: #e8f7ef;
+  --color-sky: #f3f4fb;
+  --color-line: #e2e4ef;
+  --color-alert: #c62828;
+
+  --font-display: "Bricolage Grotesque Variable", system-ui, sans-serif;
+  --font-sans: "Figtree Variable", system-ui, sans-serif;
+
+  --text-base: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5625rem;
+  --text-2xl: 1.9375rem;
+  --text-3xl: 2.4375rem;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  background: #fff;
+  font-size: 1rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer components {
+.display {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-variation-settings: "opsz" 96;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.h-hero {
+  font-size: clamp(2.4375rem, 1.5rem + 3.6vw, 3.8125rem);
+  line-height: 1.05;
+}
+
+.h-section {
+  font-size: clamp(1.9375rem, 1.5rem + 1.6vw, 2.4375rem);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  border-radius: 999px;
+  padding: 12px 24px;
+  font-weight: 600;
+  transition: transform 160ms ease-out, background-color 160ms ease-out, color 160ms ease-out;
+}
+.btn:active {
+  transform: scale(0.97);
+}
+.btn-indigo {
+  background: var(--color-indigo);
+  color: #fff;
+}
+.btn-indigo:hover {
+  background: var(--color-indigo-dark);
+}
+.btn-mint {
+  background: var(--color-mint);
+  color: var(--color-night);
+}
+.btn-mint:hover {
+  background: #7fd6aa;
+}
+.btn-line {
+  box-shadow: inset 0 0 0 1.5px currentColor;
+}
+.btn-line:hover {
+  background: color-mix(in srgb, currentColor 8%, transparent);
+}
+}
+
+/* Accordion: animate height with grid rows. */
+.acc {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 240ms ease-out;
+}
+.acc[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+.acc > div {
+  overflow: hidden;
+}
+
+/* Field shake on an invalid submit. */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+.shake {
+  animation: shake 300ms ease-out;
+}
+
+.reveal {
+  animation: reveal 600ms ease-out both;
+}
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
